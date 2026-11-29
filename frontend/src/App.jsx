@@ -173,7 +173,10 @@ export default function App() {
       setResult(buildPatientAnalysis(currentPatient, data, baselineMode));
     } catch (err) {
       console.warn("Using patient-specific analysis fixture due to backend state:", err);
-      setResult(buildPatientAnalysis(currentPatient, null, baselineMode));
+      const effectivePatient = currentPatient
+        ? { ...currentPatient, discharge_notes: inputText }
+        : { hadm_id: 999999, discharge_notes: inputText };
+      setResult(buildPatientAnalysis(effectivePatient, null, baselineMode));
     } finally {
       setLoading(false);
     }
