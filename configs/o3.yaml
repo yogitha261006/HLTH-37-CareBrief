@@ -1,0 +1,78 @@
+# O3 Patient-Facing Instruction Configuration
+o3:
+  # Reading level targets
+  readability:
+    target_grade_level: 6.0  # Flesch-Kincaid target
+    target_flesch_ease: 70.0  # Flesch Reading Ease minimum
+    max_sentence_length: 20  # words
+    max_word_syllables: 3
+    target_rubric_score: 80  # out of 100
+    max_rewrite_iterations: 3
+
+  # Jargon detection
+  jargon:
+    detection_method: "hybrid"  # "dictionary", "model", "hybrid"
+    max_jargon_density: 0.05  # max 5% of words can be medical jargon
+    require_definitions: true
+    parenthetical_explanation: true
+
+  # Generation
+  generation:
+    model: "sshleifer/distilbart-cnn-12-6"
+    max_input_length: 1024
+    max_output_length: 512
+    min_output_length: 50
+
+  # Content preservation
+  preservation:
+    preserve_medications: true
+    preserve_dates: true
+    preserve_numbers: true
+    preserve_warnings: true
+    preserve_follow_up: true
+
+  # Rubric (frozen before evaluation)
+  rubric:
+    version: "1.0.0"
+    criteria:
+      sentence_simplicity:
+        weight: 0.20
+        anchors:
+          0: "All sentences complex, long, multi-clause"
+          50: "Mix of simple and complex sentences"
+          80: "Most sentences short and clear"
+          100: "All sentences simple, direct, one idea each"
+      vocabulary_accessibility:
+        weight: 0.20
+        anchors:
+          0: "Technical/medical vocabulary throughout"
+          50: "Some medical terms with partial explanation"
+          80: "Mostly common words, medical terms explained"
+          100: "All words at 6th-grade level or explained"
+      medical_jargon_handling:
+        weight: 0.20
+        anchors:
+          0: "Unexplained jargon throughout"
+          50: "Some jargon explained, some not"
+          80: "Nearly all jargon explained or replaced"
+          100: "No unexplained jargon, all terms accessible"
+      instruction_clarity:
+        weight: 0.20
+        anchors:
+          0: "Instructions vague, ambiguous, disorganized"
+          50: "Some instructions clear, some vague"
+          80: "Most instructions clear and actionable"
+          100: "All instructions crystal clear, actionable, ordered"
+      actionability:
+        weight: 0.20
+        anchors:
+          0: "No actionable guidance"
+          50: "Some actionable items but missing details"
+          80: "Most items actionable with clear next steps"
+          100: "Every item has specific, doable action and timing"
+
+  output:
+    save_instructions: true
+    save_readability: true
+    save_jargon_report: true
+    output_dir: "artifacts/predictions/o3"

@@ -1,0 +1,42 @@
+# HLTH-37 Base Configuration
+# All paths are relative to project root
+
+project:
+  name: "HLTH-37 Discharge Summaries"
+  version: "1.0.0"
+  description: "Hospital-Course Summaries and Patient-Facing Discharge Instructions"
+
+environment:
+  seed: 42
+  device: "cpu"  # "cpu" or "cuda"
+  log_level: "INFO"
+  log_format: "json"
+
+paths:
+  data_raw: "data/raw"
+  data_processed: "data/processed"
+  data_fixtures: "data/fixtures"
+  data_manifests: "data/manifests"
+  artifacts: "artifacts"
+  metrics: "artifacts/metrics"
+  predictions: "artifacts/predictions"
+  logs: "artifacts/logs"
+  reports: "artifacts/reports"
+  experiments: "artifacts/experiments"
+  configs: "configs"
+  prompts: "configs/prompts"
+
+models:
+  generative: "sshleifer/distilbart-cnn-12-6"
+  entailment: "cross-encoder/nli-deberta-v3-small"
+  embedding: "all-MiniLM-L6-v2"
+  spacy: "en_core_web_sm"
+  cache_dir: "models_cache"
+
+api:
+  host: "0.0.0.0"
+  port: 8000
+  prefix: "/api/v1"
+  cors_origins:
+    - "http://localhost:5173"
+    - "http://localhost:3000"

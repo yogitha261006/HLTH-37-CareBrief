@@ -1,0 +1,65 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+dist/
+build/
+*.egg
+.eggs/
+*.so
+
+# Virtual environments
+venv/
+.venv/
+env/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Environment
+.env
+.env.local
+
+# Data (raw datasets are not committed)
+data/raw/*
+!data/raw/.gitkeep
+
+# Processed data
+data/processed/*
+!data/processed/.gitkeep
+
+# Artifacts (generated, not committed)
+artifacts/metrics/*
+artifacts/predictions/*
+artifacts/logs/*
+artifacts/reports/*
+artifacts/experiments/*
+!artifacts/metrics/.gitkeep
+!artifacts/predictions/.gitkeep
+!artifacts/logs/.gitkeep
+!artifacts/reports/.gitkeep
+!artifacts/experiments/.gitkeep
+
+# Model cache
+models_cache/
+.cache/
+
+# Node / Frontend
+frontend/node_modules/
+frontend/dist/
+frontend/.next/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Docker
+*.log

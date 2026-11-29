@@ -1,0 +1,64 @@
+# Evaluation Configuration
+evaluation:
+  # KPI targets (from specification)
+  kpi:
+    kpi_1_factuality:
+      description: "Factual faithfulness"
+      target: "≥ O2 reference + 3pp OR within 1pp while improving primary resource KPI by ≥20%"
+      metric: "factuality_score"
+    kpi_2_completeness:
+      description: "Clinical-event completeness"
+      target_overall: 0.95
+      target_critical: 1.00
+      metric: "completeness_score"
+    kpi_3_readability:
+      description: "Reading-level score"
+      target_absolute: 80
+      target_improvement: 5  # points above O2
+      metric: "rubric_score"
+    kpi_4_worst_condition:
+      description: "Worst-condition performance retention"
+      target: 0.95  # ≥95% of O2 reference in every condition
+      metric: "worst_condition_ratio"
+    kpi_5_calibration:
+      description: "Expected Calibration Error"
+      target: 0.05
+      metric: "ece"
+    kpi_6_latency:
+      description: "p95 inference latency"
+      target_ratio: 0.80  # ≤0.80 × O2 reference
+      metric: "p95_latency"
+
+  # Metrics to compute
+  metrics:
+    rouge:
+      variants: ["rouge1", "rouge2", "rougeL"]
+      use_stemmer: true
+    factuality:
+      method: "claim_level"
+      entailment_model: "cross-encoder/nli-deberta-v3-small"
+    completeness:
+      method: "event_matching"
+      critical_categories:
+        - "medications"
+        - "diagnoses"
+        - "follow_up"
+        - "warnings"
+    readability:
+      methods: ["flesch_reading_ease", "flesch_kincaid_grade", "rubric"]
+    calibration:
+      n_bins: 10
+      method: "equal_width"
+
+  # Splits
+  splits:
+    development: ["train", "validation"]
+    final: ["test"]
+    held_out: ["held_out"]
+
+  # Output
+  output:
+    save_json: true
+    save_csv: true
+    save_markdown: true
+    output_dir: "artifacts/metrics"

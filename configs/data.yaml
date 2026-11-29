@@ -1,0 +1,43 @@
+# Data Configuration
+dataset:
+  mode: "fixture"  # "fixture" or "physionet"
+  fixture_path: "data/fixtures"
+  physionet_path: "data/raw"
+  
+  # Expected schema fields
+  required_columns:
+    - "hadm_id"
+    - "subject_id"
+    - "discharge_notes"
+    - "brief_hospital_course"
+    - "discharge_instructions"
+
+  # Validation
+  validation:
+    check_missing: true
+    check_duplicates: true
+    check_malformed: true
+    max_missing_rate: 0.05
+    min_text_length: 50
+    max_text_length: 50000
+
+  # Splits (deterministic based on seed)
+  splits:
+    train: 0.70
+    validation: 0.10
+    test: 0.10
+    held_out: 0.10
+  
+  # Provenance
+  provenance:
+    version: "1.0.0"
+    source: "PhysioNet Discharge Me! v1.3"
+    access: "credentialed"
+    license: "PhysioNet Credentialed Health Data License 1.5.0"
+
+preprocessing:
+  normalize_whitespace: true
+  normalize_encoding: true
+  remove_phi_markers: true
+  min_section_length: 10
+  max_record_length: 50000

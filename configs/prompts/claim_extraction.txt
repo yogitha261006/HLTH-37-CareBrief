@@ -1,0 +1,10 @@
+Extract all factual claims from the following text. Each claim should be a single, verifiable statement.
+
+TEXT:
+{text}
+
+Output each claim on a separate line, prefixed with "CLAIM: ".
+Only extract factual medical claims (diagnoses, medications, procedures, findings, instructions).
+Do not extract opinions, general statements, or formatting.
+
+CLAIMS:

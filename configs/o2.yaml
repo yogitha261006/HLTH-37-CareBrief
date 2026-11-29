@@ -1,0 +1,52 @@
+# O2 Reference System Configuration
+o2:
+  # Approach selection
+  active_baseline: "both"  # "a", "b", or "both"
+
+  baseline_a:
+    name: "extractive"
+    description: "Extractive evidence-based summarization using TextRank + clinical relevance"
+    method: "extractive"
+    max_sentences: 15
+    min_sentences: 5
+    relevance_threshold: 0.3
+    use_clinical_weights: true
+
+  baseline_b:
+    name: "generative"
+    description: "Generative clinical summarization using distilBART"
+    method: "generative"
+    model: "sshleifer/distilbart-cnn-12-6"
+    max_input_length: 1024
+    max_output_length: 512
+    min_output_length: 100
+    num_beams: 4
+    length_penalty: 1.0
+    no_repeat_ngram_size: 3
+    temperature: 1.0
+    do_sample: false
+
+  evidence:
+    categories:
+      - "presenting_complaint"
+      - "diagnoses"
+      - "procedures"
+      - "investigations"
+      - "imaging"
+      - "laboratory"
+      - "medications"
+      - "complications"
+      - "treatment"
+      - "clinical_response"
+      - "discharge_condition"
+      - "follow_up"
+    min_evidence_per_summary: 3
+    relevance_model: "all-MiniLM-L6-v2"
+    top_k_evidence: 20
+
+  output:
+    save_summaries: true
+    save_evidence: true
+    save_metadata: true
+    save_latency: true
+    output_dir: "artifacts/predictions/o2"

@@ -1,0 +1,59 @@
+# Safety Configuration
+safety:
+  # Decision thresholds
+  thresholds:
+    factuality:
+      accept: 0.85
+      review: 0.65
+      # below review = abstain
+    completeness:
+      accept: 0.95
+      critical_minimum: 1.00
+    readability:
+      accept: 80
+      review: 60
+    jargon_density:
+      accept: 0.05
+      review: 0.10
+    confidence:
+      accept: 0.80
+      review: 0.60
+
+  # Safety gate rules
+  gate:
+    require_all_critical_events: true
+    require_min_evidence: 3
+    max_unsupported_claims: 0
+    enable_degraded_mode: true
+    log_all_decisions: true
+
+  # Degraded mode
+  degraded:
+    enabled: true
+    triggers:
+      - "low_factuality"
+      - "missing_critical_events"
+      - "excessive_jargon"
+      - "model_drift"
+      - "data_drift"
+      - "performance_collapse"
+    actions:
+      - "log_warning"
+      - "flag_for_review"
+      - "abstain_if_critical"
+
+  # Logging
+  logging:
+    log_decisions: true
+    log_evidence: true
+    log_thresholds: true
+    log_dir: "artifacts/logs/safety"
+
+  # Clinical safety
+  clinical:
+    disclaimer: "Research prototype — not for clinical decision-making."
+    no_diagnosis: true
+    no_prescription: true
+    no_treatment_modification: true
+    no_unsupported_advice: true
+    abstain_on_conflict: true
